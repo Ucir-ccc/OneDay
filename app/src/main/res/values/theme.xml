@@ -1,0 +1,5 @@
+<resources>
+<style name="App" parent="android:style/Theme.Material.Light.NoActionBar"><item name="android:windowBackground">#F8F8F2</item><item name="android:windowSplashScreenAnimatedIcon">@drawable/icon</item></style>
+<style name="Quick" parent="android:style/Theme.Material.Light.Dialog.NoActionBar"><item name="android:windowBackground">@android:color/transparent</item><item name="android:windowMinWidthMinor">92%</item><item name="android:windowMinWidthMajor">62%</item></style>
+<string name="widget">桌面便签</string>
+</resources>

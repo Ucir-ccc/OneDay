@@ -1,0 +1,23 @@
+<manifest xmlns:tools="http://schemas.android.com/tools" xmlns:android="http://schemas.android.com/apk/res/android">
+ <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+ <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" tools:node="remove"/>
+ <uses-permission android:name="android.permission.FOREGROUND_SERVICE" tools:node="remove"/>
+ <application android:allowBackup="false" android:label="一日" android:theme="@style/App" android:icon="@drawable/icon" android:supportsRtl="true">
+  <activity android:name=".MainActivity" android:exported="true" android:windowSoftInputMode="adjustResize">
+   <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+  </activity>
+  <activity android:name=".Quick" android:theme="@style/Quick" android:excludeFromRecents="true" android:taskAffinity="day.one.quick" android:exported="false" android:windowSoftInputMode="adjustResize|stateAlwaysVisible"/>
+  <receiver android:name=".Refresh" android:exported="false">
+   <intent-filter><action android:name="android.intent.action.BOOT_COMPLETED"/><action android:name="android.intent.action.TIME_SET"/><action android:name="android.intent.action.TIMEZONE_CHANGED"/><action android:name="android.intent.action.DATE_CHANGED"/><action android:name="android.intent.action.MY_PACKAGE_REPLACED"/></intent-filter>
+  </receiver>
+  <receiver android:name=".Today" android:label="今日便签" android:exported="false">
+   <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
+   <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget0"/>
+  </receiver>
+<receiver android:name=".Tomorrow" android:label="明日规划" android:exported="false">
+   <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
+   <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget1"/>
+  </receiver>
+ </application>
+</manifest>
+
